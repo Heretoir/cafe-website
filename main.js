@@ -1,127 +1,104 @@
 import * as THREE from 'https://esm.sh/three@0.160.0';
 import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 // ==========================================
-// 1. HERO SAHNESI: 3D ANTIKA FINCAN & UYUMLU DAMLA
+// 1. HERO SAHNESI: KIRBY'LI BARDAK & KALP LATTE ART
 // ==========================================
 const heroCanvas = document.getElementById('scene');
-const heroSection = heroCanvas ? heroCanvas.parentElement : null;
-
 const heroRenderer = new THREE.WebGLRenderer({
   canvas: heroCanvas,
   antialias: true,
   alpha: true
 });
 heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+heroRenderer.setSize(window.innerWidth, window.innerHeight);
 heroRenderer.outputColorSpace = THREE.SRGBColorSpace;
 heroRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-heroRenderer.toneMappingExposure = 1.14;
+heroRenderer.toneMappingExposure = 1.12;
 
 const heroScene = new THREE.Scene();
-const heroCamera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-heroCamera.position.set(0.35, 2.55, 7.1);
-heroCamera.lookAt(1.05, -0.15, 0);
+const heroCamera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+heroCamera.position.set(0, 1.55, 6.2);
 
-function resizeHeroRenderer() {
-  if (!heroCanvas || !heroSection) return;
-  const width = heroSection.clientWidth || window.innerWidth;
-  const height = heroSection.clientHeight || window.innerHeight;
-  heroRenderer.setSize(width, height, false);
-  heroCamera.aspect = width / height;
-  heroCamera.updateProjectionMatrix();
-  heroCamera.lookAt(1.05, -0.15, 0);
-}
+heroScene.add(new THREE.AmbientLight(0xfff4e6, 1.7));
 
-resizeHeroRenderer();
-
-heroScene.add(new THREE.AmbientLight(0xfff5e8, 1.65));
-
-const heroKey = new THREE.DirectionalLight(0xfff2de, 2.35);
-heroKey.position.set(4.5, 7, 4.5);
+const heroKey = new THREE.DirectionalLight(0xfff1dc, 2.2);
+heroKey.position.set(4, 6, 4);
 heroScene.add(heroKey);
 
-const heroFill = new THREE.DirectionalLight(0xffdfbc, 1.0);
-heroFill.position.set(-4.5, 3, -3.5);
-heroScene.add(heroFill);
+const heroRim = new THREE.DirectionalLight(0xffdcb8, 0.9);
+heroRim.position.set(-4, 3, -3);
+heroScene.add(heroRim);
 
-function createVintagePorcelainTexture() {
+// Kirby cizimli fincan dokusu
+function createKirbyCupTexture() {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 512;
   const ctx = canvas.getContext('2d');
 
-  const bg = ctx.createLinearGradient(0, 0, 0, 512);
-  bg.addColorStop(0, '#1e5246');
-  bg.addColorStop(0.5, '#174339');
-  bg.addColorStop(1, '#103129');
-  ctx.fillStyle = bg;
+  ctx.fillStyle = '#fbf6ee';
   ctx.fillRect(0, 0, 1024, 512);
 
-  ctx.strokeStyle = '#d9b56c';
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.moveTo(0, 18);
-  ctx.lineTo(1024, 18);
-  ctx.moveTo(0, 492);
-  ctx.lineTo(1024, 492);
-  ctx.stroke();
-
-  function drawGoldBotanical(cx, cy, scale) {
+  function drawKirby(cx, cy, flip = false) {
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.scale(scale, scale);
-    ctx.strokeStyle = '#e5c685';
-    ctx.fillStyle = 'rgba(229, 198, 133, 0.14)';
-    ctx.lineWidth = 2.6;
+    if (flip) ctx.scale(-1, 1);
 
-    for (let i = 0; i < 6; i++) {
-      ctx.save();
-      ctx.rotate((i * Math.PI) / 3);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(22, -26, 44, -10, 32, 16);
-      ctx.bezierCurveTo(18, 28, 4, 14, 0, 0);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    }
-
+    // Ayaklar
+    ctx.fillStyle = '#d9536f';
     ctx.beginPath();
-    ctx.arc(0, 0, 9, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.ellipse(-36, 68, 30, 16, -0.22, 0, Math.PI * 2);
+    ctx.ellipse(38, 66, 30, 16, 0.22, 0, Math.PI * 2);
+    ctx.fill();
 
+    // Govde
+    ctx.fillStyle = '#f6a7ba';
     ctx.beginPath();
-    ctx.moveTo(26, 16);
-    ctx.quadraticCurveTo(72, 42, 118, 18);
-    ctx.moveTo(-24, 18);
-    ctx.quadraticCurveTo(-68, 48, -112, 26);
-    ctx.stroke();
+    ctx.arc(0, 8, 64, 0, Math.PI * 2);
+    ctx.fill();
 
-    [
-      [68, 28, -0.4],
-      [98, 24, 0.35],
-      [-64, 34, 0.45],
-      [-94, 30, -0.3]
-    ].forEach(([lx, ly, rot]) => {
-      ctx.save();
-      ctx.translate(lx, ly);
-      ctx.rotate(rot);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(18, -14, 38, 0);
-      ctx.quadraticCurveTo(18, 14, 0, 0);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    });
+    // Kollar
+    ctx.beginPath();
+    ctx.ellipse(-62, 2, 20, 14, -0.5, 0, Math.PI * 2);
+    ctx.ellipse(62, -2, 20, 14, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gozler
+    ctx.fillStyle = '#1b2845';
+    ctx.beginPath();
+    ctx.ellipse(-18, -4, 7.5, 15, 0, 0, Math.PI * 2);
+    ctx.ellipse(18, -4, 7.5, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Goz parlamasi
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(-18, -9, 3.5, 6.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(18, -9, 3.5, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Yanaklar
+    ctx.fillStyle = '#ec6d8b';
+    ctx.beginPath();
+    ctx.ellipse(-34, 12, 10, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(34, 12, 10, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Agiz
+    ctx.strokeStyle = '#6e2338';
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 11, 8, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
 
     ctx.restore();
   }
 
-  drawGoldBotanical(170, 245, 1.15);
-  drawGoldBotanical(430, 220, 0.95);
-  drawGoldBotanical(690, 250, 1.18);
-  drawGoldBotanical(920, 225, 0.92);
+  drawKirby(235, 250, false);
+  drawKirby(745, 255, true);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -129,40 +106,7 @@ function createVintagePorcelainTexture() {
   return tex;
 }
 
-function createVintageSaucerTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#f8f2e6';
-  ctx.fillRect(0, 0, 512, 512);
-
-  const cx = 256;
-  const cy = 256;
-
-  ctx.strokeStyle = '#1b4b3f';
-  ctx.lineWidth = 7;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 224, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 208, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.strokeStyle = '#d4af66';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 126, 0, Math.PI * 2);
-  ctx.stroke();
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
+// Kalp seklinde latte art dokusu
 function createHeartLatteTexture() {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -170,22 +114,13 @@ function createHeartLatteTexture() {
   const ctx = canvas.getContext('2d');
 
   const grad = ctx.createRadialGradient(256, 256, 25, 256, 256, 256);
-  grad.addColorStop(0, '#c78548');
-  grad.addColorStop(0.75, '#b67134');
-  grad.addColorStop(1, '#995721');
+  grad.addColorStop(0, '#c68245');
+  grad.addColorStop(0.75, '#b56e32');
+  grad.addColorStop(1, '#98551f');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 512);
 
-  ctx.fillStyle = 'rgba(255, 245, 232, 0.14)';
-  for (let i = 0; i < 65; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const r = Math.random() * 230;
-    ctx.beginPath();
-    ctx.arc(256 + Math.cos(a) * r, 256 + Math.sin(a) * r, 1.5 + Math.random() * 2.2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function drawFoamHeart(cx, cy, w, h, color) {
+  function drawHeart(cx, cy, w, h, color) {
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.moveTo(cx, cy + h * 0.48);
@@ -195,17 +130,16 @@ function createHeartLatteTexture() {
     ctx.fill();
   }
 
-  drawFoamHeart(256, 266, 265, 245, '#fff9f0');
-  drawFoamHeart(256, 254, 212, 195, '#be793b');
-  drawFoamHeart(256, 244, 168, 155, '#fffaf3');
-  drawFoamHeart(256, 232, 118, 108, '#b87235');
-  drawFoamHeart(256, 220, 74, 72, '#fffcf7');
+  drawHeart(256, 265, 250, 230, '#fff9f0');
+  drawHeart(256, 254, 195, 180, '#be783b');
+  drawHeart(256, 244, 145, 134, '#fffaf3');
+  drawHeart(256, 234, 92, 86, '#b77134');
 
-  ctx.strokeStyle = '#a66228';
-  ctx.lineWidth = 4.5;
+  ctx.strokeStyle = '#a46026';
+  ctx.lineWidth = 4;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(256, 155);
+  ctx.moveTo(256, 175);
   ctx.lineTo(256, 355);
   ctx.stroke();
 
@@ -214,114 +148,104 @@ function createHeartLatteTexture() {
   return tex;
 }
 
-// Kavisli 3D fincan profili (LatheGeometry ile gercek 3D hacim)
 const cupGroup = new THREE.Group();
 heroScene.add(cupGroup);
 
-const saucerProfile = [
-  new THREE.Vector2(0.0, -0.84),
-  new THREE.Vector2(0.88, -0.84),
-  new THREE.Vector2(1.48, -0.74),
-  new THREE.Vector2(1.44, -0.68),
-  new THREE.Vector2(0.82, -0.77),
-  new THREE.Vector2(0.0, -0.77)
-];
+const saucerMat = new THREE.MeshStandardMaterial({ color: 0xfbf6ee, roughness: 0.25 });
 const saucer = new THREE.Mesh(
-  new THREE.LatheGeometry(saucerProfile, 64),
-  new THREE.MeshStandardMaterial({
-    map: createVintageSaucerTexture(),
-    roughness: 0.22,
-    metalness: 0.05
-  })
+  new THREE.CylinderGeometry(1.55, 1.05, 0.14, 64),
+  saucerMat
 );
+saucer.position.y = -0.82;
 cupGroup.add(saucer);
 
-const cupProfile = [
-  new THREE.Vector2(0.58, -0.72),
-  new THREE.Vector2(0.66, -0.64),
-  new THREE.Vector2(0.82, -0.22),
-  new THREE.Vector2(1.06, 0.34),
-  new THREE.Vector2(1.16, 0.72),
-  new THREE.Vector2(1.09, 0.75),
-  new THREE.Vector2(0.98, 0.34),
-  new THREE.Vector2(0.75, -0.22),
-  new THREE.Vector2(0.61, -0.62)
-];
-const cupBody = new THREE.Mesh(
-  new THREE.LatheGeometry(cupProfile, 64),
-  new THREE.MeshStandardMaterial({
-    map: createVintagePorcelainTexture(),
-    roughness: 0.22,
-    metalness: 0.08
-  })
+const outerMat = new THREE.MeshStandardMaterial({
+  map: createKirbyCupTexture(),
+  roughness: 0.22
+});
+const outerCup = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.16, 0.66, 1.48, 64, 1, true),
+  outerMat
 );
-cupGroup.add(cupBody);
+cupGroup.add(outerCup);
 
-const rimGold = new THREE.Mesh(
-  new THREE.TorusGeometry(1.125, 0.015, 14, 64),
-  new THREE.MeshStandardMaterial({ color: 0xd9b366, roughness: 0.26, metalness: 0.65 })
+const innerMat = new THREE.MeshStandardMaterial({
+  color: 0xfaf4ea,
+  roughness: 0.22,
+  side: THREE.BackSide
+});
+const innerCup = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.07, 0.62, 1.44, 64, 1, true),
+  innerMat
 );
-rimGold.rotation.x = Math.PI / 2;
-rimGold.position.y = 0.73;
-cupGroup.add(rimGold);
+innerCup.position.y = 0.02;
+cupGroup.add(innerCup);
 
-// Zarif kavisli kulp (TubeGeometry ile gercek 3D egri)
-const handleCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(1.05, 0.45, 0),
-  new THREE.Vector3(1.52, 0.42, 0),
-  new THREE.Vector3(1.56, -0.14, 0),
-  new THREE.Vector3(0.94, -0.34, 0)
-]);
+const rimMat = new THREE.MeshStandardMaterial({ color: 0xfbf6ee, roughness: 0.2 });
+const rim = new THREE.Mesh(
+  new THREE.TorusGeometry(1.115, 0.048, 20, 64),
+  rimMat
+);
+rim.rotation.x = Math.PI / 2;
+rim.position.y = 0.74;
+cupGroup.add(rim);
+
+const handleMat = new THREE.MeshStandardMaterial({ color: 0xfbf6ee, roughness: 0.22 });
 const handle = new THREE.Mesh(
-  new THREE.TubeGeometry(handleCurve, 32, 0.072, 16, false),
-  new THREE.MeshStandardMaterial({ color: 0x18473c, roughness: 0.22 })
+  new THREE.TorusGeometry(0.45, 0.072, 16, 36, Math.PI * 1.12),
+  handleMat
 );
+handle.position.set(1.02, 0.06, 0);
+handle.rotation.z = -Math.PI * 0.56;
 cupGroup.add(handle);
 
+const coffeeMat = new THREE.MeshStandardMaterial({
+  map: createHeartLatteTexture(),
+  roughness: 0.35
+});
 const coffee = new THREE.Mesh(
-  new THREE.CircleGeometry(1.03, 64),
-  new THREE.MeshStandardMaterial({
-    map: createHeartLatteTexture(),
-    roughness: 0.34
-  })
+  new THREE.CircleGeometry(1.06, 64),
+  coffeeMat
 );
 coffee.rotation.x = -Math.PI / 2;
-coffee.position.y = 0.56;
+coffee.position.y = 0.57;
 cupGroup.add(coffee);
 
-// Tiklama hedefi
-const hitTarget = new THREE.Mesh(
-  new THREE.SphereGeometry(1.85, 16, 16),
-  new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
-);
-hitTarget.position.set(0.2, 0, 0);
-cupGroup.add(hitTarget);
-
-// Kahve & krema tonuyla tam uyumlu yumusak sutlu kahve damlasi
 const dropletPoints = [
-  new THREE.Vector2(0.0, -0.16),
-  new THREE.Vector2(0.095, -0.08),
-  new THREE.Vector2(0.115, 0.0),
-  new THREE.Vector2(0.07, 0.11),
-  new THREE.Vector2(0.02, 0.21),
-  new THREE.Vector2(0.0, 0.24)
+  new THREE.Vector2(0.0, -0.18),
+  new THREE.Vector2(0.11, -0.10),
+  new THREE.Vector2(0.13, 0.0),
+  new THREE.Vector2(0.08, 0.12),
+  new THREE.Vector2(0.02, 0.23),
+  new THREE.Vector2(0.0, 0.27)
 ];
+const dropletMat = new THREE.MeshStandardMaterial({
+  color: 0xb97338,
+  roughness: 0.18
+});
 const droplet = new THREE.Mesh(
   new THREE.LatheGeometry(dropletPoints, 32),
-  new THREE.MeshStandardMaterial({
-    color: 0xc57e42,
-    emissive: 0x3b1e0b,
-    emissiveIntensity: 0.22,
-    roughness: 0.24,
-    metalness: 0.04
-  })
+  dropletMat
 );
-droplet.position.set(0, 0.56, 0);
+droplet.position.set(0, 0.55, 0);
 droplet.visible = false;
 cupGroup.add(droplet);
 
-cupGroup.position.set(1.25, -0.05, 0);
-cupGroup.rotation.set(0.12, -0.45, 0.02);
+cupGroup.position.set(1.35, -0.05, 0);
+cupGroup.rotation.set(0.38, -0.35, 0.04);
+
+// Sayfa asagi kaydirildikca bardak hafif saydamlassin
+function updateScrollOpacity() {
+  const scrollY = window.scrollY || 0;
+  const fadeRange = Math.max(320, window.innerHeight * 0.65);
+  const t = Math.min(1, Math.max(0, scrollY / fadeRange));
+  // En ustte 1.0, asagi inildikce 0.26'ya kadar yumusak saydamlik
+  const opacity = 1 - t * 0.74;
+  document.documentElement.style.setProperty('--cup-opacity', opacity.toFixed(3));
+}
+
+updateScrollOpacity();
+window.addEventListener('scroll', updateScrollOpacity, { passive: true });
 
 let dropletProgress = 0;
 let dropletActive = false;
@@ -338,16 +262,12 @@ function setEspressoMode(enabled) {
   document.body.style.backgroundColor = enabled ? '#24140c' : '';
 }
 
-function triggerCupInteraction(clientX, clientY) {
-  if (!heroCanvas) return;
-  const rect = heroCanvas.getBoundingClientRect();
-  if (rect.width === 0 || rect.height === 0) return;
-
-  pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-  pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+window.addEventListener('pointerdown', (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, heroCamera);
 
-  const hits = raycaster.intersectObjects([hitTarget, cupBody, coffee, saucer, handle], true);
+  const hits = raycaster.intersectObjects(cupGroup.children, true);
   if (hits.length > 0) {
     dropletActive = true;
     dropletProgress = 0;
@@ -365,14 +285,10 @@ function triggerCupInteraction(clientX, clientY) {
       cupHint.textContent = `Espresso Brew: ${cupClickCount} / 6 clicks`;
     }
   }
-}
-
-heroCanvas?.addEventListener('pointerdown', (e) => {
-  triggerCupInteraction(e.clientX, e.clientY);
 });
 
 // ==========================================
-// 2. MENU VITRINI: 6 TATLI & ICECEK SAHNESI
+// 2. MENU VITRINI (GLTF / MEVCUT YAPI KORUNDU)
 // ==========================================
 const menuCanvas = document.getElementById('menuCanvas');
 const menuButtons = document.querySelectorAll('.menu-item');
@@ -415,36 +331,12 @@ const plate = new THREE.Mesh(
 plate.position.y = -0.82;
 menuScene.add(plate);
 
+const gltfLoader = new GLTFLoader();
 let currentModel = null;
 
 function createProceduralItem(key) {
   const group = new THREE.Group();
-
-  if (key === 'cake') {
-    const sponge = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.05, 1.05, 0.72, 32),
-      new THREE.MeshStandardMaterial({ color: 0xf5d69b, roughness: 0.65 })
-    );
-    sponge.position.y = -0.35;
-    group.add(sponge);
-
-    const cream = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.08, 1.08, 0.22, 32),
-      new THREE.MeshStandardMaterial({ color: 0xfffaf2, roughness: 0.3 })
-    );
-    cream.position.y = 0.08;
-    group.add(cream);
-
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2;
-      const berry = new THREE.Mesh(
-        new THREE.ConeGeometry(0.16, 0.28, 16),
-        new THREE.MeshStandardMaterial({ color: 0xd9383a, roughness: 0.35 })
-      );
-      berry.position.set(Math.cos(a) * 0.62, 0.3, Math.sin(a) * 0.62);
-      group.add(berry);
-    }
-  } else if (key === 'latte') {
+  if (key === 'latte') {
     const mug = new THREE.Mesh(
       new THREE.CylinderGeometry(0.95, 0.65, 1.25, 48),
       new THREE.MeshStandardMaterial({ color: 0xfcf6ed, roughness: 0.22 })
@@ -459,75 +351,7 @@ function createProceduralItem(key) {
     topFoam.rotation.x = -Math.PI / 2;
     topFoam.position.y = 0.51;
     group.add(topFoam);
-  } else if (key === 'tart') {
-    const crust = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.1, 0.92, 0.34, 36),
-      new THREE.MeshStandardMaterial({ color: 0xd8a363, roughness: 0.7 })
-    );
-    crust.position.y = -0.58;
-    group.add(crust);
-
-    const matchaDome = new THREE.Mesh(
-      new THREE.SphereGeometry(0.92, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.55),
-      new THREE.MeshStandardMaterial({ color: 0x5c8a47, roughness: 0.55 })
-    );
-    matchaDome.position.y = -0.42;
-    group.add(matchaDome);
-  } else if (key === 'pancake') {
-    for (let i = 0; i < 3; i++) {
-      const layer = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.95 - i * 0.04, 0.98 - i * 0.04, 0.32, 36),
-        new THREE.MeshStandardMaterial({ color: 0xe3a857, roughness: 0.6 })
-      );
-      layer.position.y = -0.56 + i * 0.33;
-      group.add(layer);
-    }
-    const butter = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.12, 0.32),
-      new THREE.MeshStandardMaterial({ color: 0xffe484, roughness: 0.3 })
-    );
-    butter.position.y = 0.32;
-    group.add(butter);
-  } else if (key === 'pourover') {
-    const server = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.58, 0.85, 1.15, 36),
-      new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.45,
-        roughness: 0.1
-      })
-    );
-    server.position.y = -0.18;
-    group.add(server);
-
-    const brew = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.68, 0.82, 0.55, 36),
-      new THREE.MeshStandardMaterial({ color: 0x6f3518, roughness: 0.2 })
-    );
-    brew.position.y = -0.45;
-    group.add(brew);
-  } else {
-    const glass = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.75, 0.48, 1.45, 36),
-      new THREE.MeshStandardMaterial({
-        color: 0xfff8f0,
-        transparent: true,
-        opacity: 0.55,
-        roughness: 0.15
-      })
-    );
-    glass.position.y = -0.02;
-    group.add(glass);
-
-    const pudding = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.66, 0.45, 0.95, 36),
-      new THREE.MeshStandardMaterial({ color: 0xfff1d6, roughness: 0.3 })
-    );
-    pudding.position.y = -0.22;
-    group.add(pudding);
   }
-
   return group;
 }
 
@@ -537,10 +361,11 @@ function loadMenuItem(key, titleText) {
     showcaseGroup.remove(currentModel);
     currentModel = null;
   }
-
   const fallback = createProceduralItem(key);
-  showcaseGroup.add(fallback);
-  currentModel = fallback;
+  if (fallback.children.length > 0) {
+    showcaseGroup.add(fallback);
+    currentModel = fallback;
+  }
 }
 
 menuButtons.forEach((btn) => {
@@ -566,8 +391,11 @@ function resizeMenuRenderer() {
 resizeMenuRenderer();
 
 window.addEventListener('resize', () => {
-  resizeHeroRenderer();
+  heroCamera.aspect = window.innerWidth / window.innerHeight;
+  heroCamera.updateProjectionMatrix();
+  heroRenderer.setSize(window.innerWidth, window.innerHeight);
   resizeMenuRenderer();
+  updateScrollOpacity();
 });
 
 // ==========================================
@@ -621,7 +449,7 @@ function animate() {
   if (dropletActive) {
     dropletProgress += 0.032;
     const arc = Math.sin(dropletProgress * Math.PI);
-    droplet.position.y = 0.56 + arc * 1.15;
+    droplet.position.y = 0.55 + arc * 1.15;
     if (dropletProgress >= 1) {
       dropletActive = false;
       droplet.visible = false;
