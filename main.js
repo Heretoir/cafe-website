@@ -26,12 +26,12 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  scene.add(new THREE.AmbientLight(0xfffaf4, 1.4));
-  const keyLight = new THREE.DirectionalLight(0xfff3e4, 1.75);
+  scene.add(new THREE.AmbientLight(0xfffaf4, 1.45));
+  const keyLight = new THREE.DirectionalLight(0xfff3e4, 1.8);
   keyLight.position.set(3, 7, 4);
   scene.add(keyLight);
 
-  const fillLight = new THREE.PointLight(0xfde8d7, 1.15, 14);
+  const fillLight = new THREE.PointLight(0xfde8d7, 1.2, 14);
   fillLight.position.set(-3, 3, 3);
   scene.add(fillLight);
 
@@ -177,6 +177,36 @@
   const cupBody = new THREE.Mesh(cupBodyGeo, ceramicMat);
   cupGroup.add(cupBody);
 
+  // Fincan altı porselen tabağı (sahneye bütünlük katar)
+  const saucerPoints = [
+    new THREE.Vector2(0.0, -1.04),
+    new THREE.Vector2(0.95, -1.04),
+    new THREE.Vector2(1.52, -0.94),
+    new THREE.Vector2(1.86, -0.82),
+    new THREE.Vector2(1.83, -0.78),
+    new THREE.Vector2(1.48, -0.89),
+    new THREE.Vector2(0.92, -0.98),
+    new THREE.Vector2(0.0, -0.98)
+  ];
+  const saucerMesh = new THREE.Mesh(
+    new THREE.LatheGeometry(saucerPoints, 72),
+    new THREE.MeshStandardMaterial({ color: 0xfffdf9, roughness: 0.28, metalness: 0.02 })
+  );
+  cupGroup.add(saucerMesh);
+
+  // Tabağın altında yumuşak kahve tonlu gölge halkası
+  const shadowRing = new THREE.Mesh(
+    new THREE.CircleGeometry(1.95, 64),
+    new THREE.MeshBasicMaterial({
+      color: 0x8b5a36,
+      transparent: true,
+      opacity: 0.08
+    })
+  );
+  shadowRing.rotation.x = -Math.PI / 2;
+  shadowRing.position.y = -1.06;
+  cupGroup.add(shadowRing);
+
   const handleCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(1.25, 0.38, 0),
     new THREE.Vector3(1.74, 0.36, 0),
@@ -215,7 +245,7 @@
     heroPointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     heroPointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     heroRaycaster.setFromCamera(heroPointer, camera);
-    const hits = heroRaycaster.intersectObjects([latteSurface, cupBody], false);
+    const hits = heroRaycaster.intersectObjects([latteSurface, cupBody, saucerMesh], false);
     if (hits.length > 0) {
       const localPoint = cupGroup.worldToLocal(hits[0].point.clone());
       const clampedR = Math.min(Math.hypot(localPoint.x, localPoint.z), 0.78);
@@ -480,10 +510,8 @@
     currentShowcaseGroup.add(plate);
 
     if (type === 'cake') {
-      /* 1. ANIMAL CROSSING STRAWBERRY CAKE (.GLB) */
       loadGlbCake(currentShowcaseGroup, CAKE_GLB_URL);
     } else if (type === 'latte') {
-      /* 2. WADDLE CREAM LATTE */
       const mug = new THREE.Mesh(
         new THREE.LatheGeometry(profilePoints, 64),
         new THREE.MeshStandardMaterial({ color: 0xfaf6f0, roughness: 0.3 })
@@ -514,7 +542,6 @@
       });
       currentShowcaseGroup.add(foam);
     } else if (type === 'tart') {
-      /* 3. UJI MATCHA MONT BLANC TART */
       const crustInfo = {
         part: 'BUTTER TART SHELL',
         heading: 'Cultured Butter Pate Sucrée',
@@ -582,7 +609,6 @@
       registerPart(topDot, matchaInfo);
       currentShowcaseGroup.add(topDot);
     } else if (type === 'pancake') {
-      /* 4. HONEY SOUFFLÉ PANCAKE */
       const pInfo = {
         part: 'SOUFFLÉ PANCAKE STACK',
         heading: 'Low-Heat Covered Griddle Soufflé',
@@ -721,7 +747,6 @@
         currentShowcaseGroup.add(mint);
       });
     } else if (type === 'pourover') {
-      /* 5. YIRGACHEFFE HAND DRIP */
       const glassInfo = {
         part: 'BOROSILICATE GLASS',
         heading: 'Thin-Walled Tasting Vessel (220ml)',
@@ -801,7 +826,6 @@
       currentShowcaseGroup.add(rippleSurface);
       activeLiquidMesh = rippleSurface;
     } else if (type === 'parfait') {
-      /* 6. HOKKAIDO MILK PARFAIT */
       const glass = new THREE.Mesh(
         new THREE.CylinderGeometry(0.72, 0.44, 1.25, 48, 1, true),
         new THREE.MeshStandardMaterial({
