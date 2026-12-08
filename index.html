@@ -99,78 +99,110 @@
 
       <div class="showcase-stage">
         <canvas id="menuCanvas"></canvas>
-
-        <aside id="partTooltip" class="part-tooltip hidden" aria-live="polite">
-          <img id="tooltipImg" src="" alt="" />
-          <div class="tooltip-body">
-            <span id="tooltipPart" class="tooltip-part"></span>
-            <h4 id="tooltipHeading"></h4>
-            <p id="tooltipDesc"></p>
-            <small id="tooltipRatio" class="tooltip-ratio"></small>
-          </div>
-        </aside>
       </div>
     </div>
   </main>
 
-  <!-- Cafe Atmosphere Exhibition -->
+  <!-- Cafe Atmosphere Filmstrip -->
   <section class="atmosphere-section" id="atmosphere" aria-label="Cafe Atmosphere">
     <div class="atmosphere-header">
-      <span class="badge">ATMOSPHERE EXHIBITION</span>
+      <span class="badge">ATMOSPHERE FILMSTRIP</span>
       <h2>Vintage porcelain, warm light &amp; slow pours.</h2>
-      <p class="section-lead">Click any frame to inspect the cafe gallery up close.</p>
+      <p class="section-lead">Scroll horizontally along the film strip or click any frame to enlarge.</p>
     </div>
 
-    <div class="gallery-grid" id="galleryGrid">
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012419.png" data-caption="01 · Emerald &amp; Gold Floral Cup">
-        <img src="./Screenshot%202026-12-09%20012419.png" alt="Emerald and gold floral porcelain latte cup" loading="lazy" />
-        <span class="gallery-caption">01 · Emerald &amp; Gold Cup</span>
-      </button>
+    <div class="filmstrip-wrapper">
+      <div class="filmstrip-track" id="galleryGrid">
+        <!-- 1. Yesil-altin fincan -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012419.png" data-caption="FRAME 01 · Emerald &amp; Gold Porcelain Cup">
+          <img src="./Screenshot%202026-12-09%20012419.png" alt="Emerald and gold floral porcelain latte cup" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-01</span>
+            <span class="film-caption">Emerald &amp; Gold Cup</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012454.png" data-caption="02 · Classic Heritage Porcelain">
-        <img src="./Screenshot%202026-12-09%20012454.png" alt="Traditional patterned porcelain cup with tulip latte art" loading="lazy" />
-        <span class="gallery-caption">02 · Heritage Porcelain</span>
-      </button>
+        <!-- 2. Desenli fincan & latte -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012454.png" data-caption="FRAME 02 · Tulip Pour on Heritage Porcelain">
+          <img src="./Screenshot%202026-12-09%20012454.png" alt="Traditional patterned porcelain cup with tulip latte art" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-02</span>
+            <span class="film-caption">Heritage Latte</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012514.png" data-caption="03 · Travel Guide &amp; Espresso Bar">
-        <img src="./Screenshot%202026-12-09%20012514.png" alt="Hong Kong travel guide book at the coffee bar" loading="lazy" />
-        <span class="gallery-caption">03 · Counter Reading</span>
-      </button>
+        <!-- 3. Porselen fincan lamba -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012525.png" data-caption="FRAME 03 · Hand-Painted Teacup Pendant">
+          <img src="./Screenshot%202026-12-09%20012525.png" alt="Vintage porcelain teacup pendant lamp" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-03</span>
+            <span class="film-caption">Porcelain Lamp</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012525.png" data-caption="04 · Hand-Painted Teacup Pendant">
-        <img src="./Screenshot%202026-12-09%20012525.png" alt="Vintage porcelain teacup pendant lamp" loading="lazy" />
-        <span class="gallery-caption">04 · Porcelain Lamp</span>
-      </button>
+        <!-- 4. Porselen raf arsivi -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012643.png" data-caption="FRAME 04 · Vintage Cup Collection Shelf">
+          <img src="./Screenshot%202026-12-09%20012643.png" alt="Wall of vintage floral porcelain cups" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-04</span>
+            <span class="film-caption">Cup Archive</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012539.png" data-caption="05 · Lever Espresso Station">
-        <img src="./Screenshot%202026-12-09%20012539.png" alt="Chrome lever espresso machine and cup shelves" loading="lazy" />
-        <span class="gallery-caption">05 · Lever Espresso Bar</span>
-      </button>
+        <!-- 5. Lever espresso makinesi -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012539.png" data-caption="FRAME 05 · Chrome Lever Espresso Station">
+          <img src="./Screenshot%202026-12-09%20012539.png" alt="Chrome lever espresso machine and cup shelves" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-05</span>
+            <span class="film-caption">Espresso Bar</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012549.png" data-caption="06 · House Roast Hoppers">
-        <img src="./Screenshot%202026-12-09%20012549.png" alt="Coffee bean grinders and bamboo fortune sticks" loading="lazy" />
-        <span class="gallery-caption">06 · House Roast Beans</span>
-      </button>
+        <!-- 6. Ogutuculer & bambu cubuklar -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012549.png" data-caption="FRAME 06 · House Roast Hoppers &amp; Counter Detail">
+          <img src="./Screenshot%202026-12-09%20012549.png" alt="Coffee bean grinders and bamboo fortune sticks" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-06</span>
+            <span class="film-caption">Roast &amp; Counter</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012618.png" data-caption="07 · Quiet Wooden Alley Interior">
-        <img src="./Screenshot%202026-12-09%20012618.png" alt="Warm wooden shelves and indoor greenery" loading="lazy" />
-        <span class="gallery-caption">07 · Warm Wooden Hall</span>
-      </button>
+        <!-- 7. Hong Kong rehber kitabi -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012514.png" data-caption="FRAME 07 · Monocle Hong Kong Guide at the Bar">
+          <img src="./Screenshot%202026-12-09%20012514.png" alt="Hong Kong travel guide book at the coffee bar" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-07</span>
+            <span class="film-caption">Guide Book</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012634.png" data-caption="08 · Sunlit Corner Steps">
-        <img src="./Screenshot%202026-12-09%20012634.png" alt="Sunlit street steps outside the cafe" loading="lazy" />
-        <span class="gallery-caption">08 · Afternoon Street</span>
-      </button>
+        <!-- 8. Ahsap ic mekan ve bitki -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012618.png" data-caption="FRAME 08 · Wooden Shelves &amp; Quiet Interior">
+          <img src="./Screenshot%202026-12-09%20012618.png" alt="Warm wooden shelves and indoor greenery" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-08</span>
+            <span class="film-caption">Wooden Hall</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012643.png" data-caption="09 · Vintage Cup Archive">
-        <img src="./Screenshot%202026-12-09%20012643.png" alt="Wall of vintage floral porcelain cups" loading="lazy" />
-        <span class="gallery-caption">09 · Porcelain Wall</span>
-      </button>
+        <!-- 9. Gunisiginda sokak basamaklari -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012634.png" data-caption="FRAME 09 · Sunlit Corner Steps Outside">
+          <img src="./Screenshot%202026-12-09%20012634.png" alt="Sunlit street steps outside the cafe" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-09</span>
+            <span class="film-caption">Corner Steps</span>
+          </div>
+        </button>
 
-      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012709.png" data-caption="10 · Evening Storefront Glow">
-        <img src="./Screenshot%202026-12-09%20012709.png" alt="Evening view through the glass cafe storefront" loading="lazy" />
-        <span class="gallery-caption">10 · Evening Window</span>
-      </button>
+        <!-- 10. Aksam vitrini -->
+        <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012709.png" data-caption="FRAME 10 · Warm Storefront Glow at Dusk">
+          <img src="./Screenshot%202026-12-09%20012709.png" alt="Evening view through the glass cafe storefront" loading="lazy" />
+          <div class="film-meta">
+            <span class="film-code">EXP-10</span>
+            <span class="film-caption">Evening Glow</span>
+          </div>
+        </button>
+      </div>
     </div>
 
     <p class="gallery-credit">Visual atmosphere inspired by Halfway Coffee's vintage porcelain &amp; warm neighborhood aesthetic.</p>
