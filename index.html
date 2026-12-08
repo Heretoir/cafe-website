@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,39 +9,39 @@
 <body>
   <header class="topbar" id="top">
     <a href="#top" class="brand">WHISPER &amp; CRUMB</a>
-    <nav class="topnav" aria-label="Ana Gezinme">
-      <a href="#top">Vitrin</a>
-      <a href="#menu">Menü</a>
-      <a href="#atmosphere">Atmosfer</a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="#top">Showcase</a>
+      <a href="#menu">Menu</a>
+      <a href="#atmosphere">Atmosphere</a>
     </nav>
   </header>
 
-  <!-- Hero 3D Sahnesi -->
+  <!-- Hero 3D Scene -->
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">ARTISAN CAFE &amp; PATISSERIE</p>
-      <h1>Sıcak kahveler ve tatlılar 3D vitrinde.</h1>
+      <h1>Warm coffees and sweets in a 3D showcase.</h1>
       <p class="subtitle">
-        Fincana tıklayarak damla efektini deneyebilir, aşağı kaydırarak menüdeki tatlı ve içecekleri 3D sahnede inceleyebilirsin.
+        Click the cup to try the droplet effect, and scroll down to explore our 3D sweets and drinks menu.
       </p>
       <div class="hero-actions">
-        <a href="#menu" class="btn-primary">3D Menüyü Keşfet</a>
-        <span class="hint-pill">İpucu: Fincana tıkla</span>
+        <a href="#menu" class="btn-primary">Explore 3D Menu</a>
+        <span class="hint-pill">Tip: Click the cup</span>
       </div>
     </div>
     <canvas id="scene"></canvas>
   </section>
 
-  <!-- 3D Menü Vitrini -->
+  <!-- 3D Menu Showcase -->
   <main class="menu-section" id="menu">
     <div class="menu-header">
       <span class="badge">INTERACTIVE SHOWCASE</span>
       <h2 id="activeTitle">Strawberry Shortcake</h2>
-      <p class="section-lead">Bir tatlı veya içecek seçerek 3D vitrindeki parçaları ve detay kartını incele.</p>
+      <p class="section-lead">Select a dessert or drink to inspect the 3D showcase and ingredient card.</p>
     </div>
 
     <div class="menu-layout">
-      <div class="menu-list" role="tablist" aria-label="Menü Seçenekleri">
+      <div class="menu-list" role="tablist" aria-label="Menu Options">
         <button class="menu-item active" type="button" data-item="cake">
           <h3>Strawberry Shortcake</h3>
           <span>Animal Crossing .glb</span>
@@ -84,22 +84,22 @@
     </div>
   </main>
 
-  <!-- Bütünlüğü Bozmaya Kafe Detayları -->
-  <section class="cafe-notes" id="atmosphere" aria-label="Kafe Atmosferi">
+  <!-- Cafe Atmosphere Notes -->
+  <section class="cafe-notes" id="atmosphere" aria-label="Cafe Atmosphere">
     <div class="note-card">
-      <span class="note-tag">01 · KAVURMA &amp; DEMLEME</span>
-      <h3>Yumuşak sütlü dengeler</h3>
-      <p>Kremamsı dokularla uyumlu, karamel ve hafif çiçeksi notalara sahip özel seçki çekirdekler.</p>
+      <span class="note-tag">01 · ROAST &amp; BREW</span>
+      <h3>Silky milk balance</h3>
+      <p>Small-batch beans with caramel and soft floral notes crafted to pair with creamy textures.</p>
     </div>
     <div class="note-card">
-      <span class="note-tag">02 · PASTA &amp; TATLILAR</span>
-      <h3>Günlük vitrin seçkisi</h3>
-      <p>Çilekli pandispanya katmanlarından matcha kremasına kadar pastel kafe dokulu tatlılar.</p>
+      <span class="note-tag">02 · PATISSERIE</span>
+      <h3>Daily counter selection</h3>
+      <p>From strawberry sponge layers to stone-ground matcha cream, made for calm afternoon breaks.</p>
     </div>
     <div class="note-card">
-      <span class="note-tag">03 · 3D ETKİLEŞİM</span>
-      <h3>Dokun ve keşfet</h3>
-      <p>Sahnedeki fincanla etkileşime gir, menü kartları arasında geçiş yap ve detayları yakından gör.</p>
+      <span class="note-tag">03 · 3D INTERACTION</span>
+      <h3>Touch &amp; explore</h3>
+      <p>Interact with the hero cup, switch between menu items, and inspect details up close.</p>
     </div>
   </section>
 
