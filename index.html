@@ -3,27 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Cafe Menu</title>
+  <title>Whisper &amp; Crumb — 3D Cafe Menu</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <header class="topbar" id="top">
+    <a href="#top" class="brand">WHISPER &amp; CRUMB</a>
+    <nav class="topnav" aria-label="Ana Gezinme">
+      <a href="#top">Vitrin</a>
+      <a href="#menu">Menü</a>
+      <a href="#atmosphere">Atmosfer</a>
+    </nav>
+  </header>
+
   <!-- Hero 3D Sahnesi -->
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">ARTISAN CAFE &amp; PATISSERIE</p>
       <h1>Sıcak kahveler ve tatlılar 3D vitrinde.</h1>
       <p class="subtitle">
-        Fincana tıklayarak damla efektini deneyebilir, aşağı kaydırarak menüdeki tatlı ve içecekleri inceleyebilirsin.
+        Fincana tıklayarak damla efektini deneyebilir, aşağı kaydırarak menüdeki tatlı ve içecekleri 3D sahnede inceleyebilirsin.
       </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">3D Menüyü Keşfet</a>
+        <span class="hint-pill">İpucu: Fincana tıkla</span>
+      </div>
     </div>
     <canvas id="scene"></canvas>
   </section>
 
   <!-- 3D Menü Vitrini -->
-  <main class="menu-section">
+  <main class="menu-section" id="menu">
     <div class="menu-header">
       <span class="badge">INTERACTIVE SHOWCASE</span>
       <h2 id="activeTitle">Strawberry Shortcake</h2>
+      <p class="section-lead">Bir tatlı veya içecek seçerek 3D vitrindeki parçaları ve detay kartını incele.</p>
     </div>
 
     <div class="menu-layout">
@@ -69,6 +83,25 @@
       </div>
     </div>
   </main>
+
+  <!-- Bütünlüğü Bozmaya Kafe Detayları -->
+  <section class="cafe-notes" id="atmosphere" aria-label="Kafe Atmosferi">
+    <div class="note-card">
+      <span class="note-tag">01 · KAVURMA &amp; DEMLEME</span>
+      <h3>Yumuşak sütlü dengeler</h3>
+      <p>Kremamsı dokularla uyumlu, karamel ve hafif çiçeksi notalara sahip özel seçki çekirdekler.</p>
+    </div>
+    <div class="note-card">
+      <span class="note-tag">02 · PASTA &amp; TATLILAR</span>
+      <h3>Günlük vitrin seçkisi</h3>
+      <p>Çilekli pandispanya katmanlarından matcha kremasına kadar pastel kafe dokulu tatlılar.</p>
+    </div>
+    <div class="note-card">
+      <span class="note-tag">03 · 3D ETKİLEŞİM</span>
+      <h3>Dokun ve keşfet</h3>
+      <p>Sahnedeki fincanla etkileşime gir, menü kartları arasında geçiş yap ve detayları yakından gör.</p>
+    </div>
+  </section>
 
   <script type="module" src="./main.js"></script>
 </body>
