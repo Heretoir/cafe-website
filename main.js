@@ -2,7 +2,7 @@ import * as THREE from 'https://esm.sh/three@0.160.0';
 import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
 // ==========================================
-// 1. HERO SAHNESI: ANTIKA YESIL FINCAN & KALPLI LATTE ART
+// 1. HERO SAHNESI: 3D ANTIKA FINCAN & UYUMLU DAMLA
 // ==========================================
 const heroCanvas = document.getElementById('scene');
 const heroSection = heroCanvas ? heroCanvas.parentElement : null;
@@ -15,11 +15,12 @@ const heroRenderer = new THREE.WebGLRenderer({
 heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 heroRenderer.outputColorSpace = THREE.SRGBColorSpace;
 heroRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-heroRenderer.toneMappingExposure = 1.12;
+heroRenderer.toneMappingExposure = 1.14;
 
 const heroScene = new THREE.Scene();
 const heroCamera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-heroCamera.position.set(0, 1.55, 6.2);
+heroCamera.position.set(0.35, 2.55, 7.1);
+heroCamera.lookAt(1.05, -0.15, 0);
 
 function resizeHeroRenderer() {
   if (!heroCanvas || !heroSection) return;
@@ -28,19 +29,20 @@ function resizeHeroRenderer() {
   heroRenderer.setSize(width, height, false);
   heroCamera.aspect = width / height;
   heroCamera.updateProjectionMatrix();
+  heroCamera.lookAt(1.05, -0.15, 0);
 }
 
 resizeHeroRenderer();
 
-heroScene.add(new THREE.AmbientLight(0xfff4e6, 1.7));
+heroScene.add(new THREE.AmbientLight(0xfff5e8, 1.65));
 
-const heroKey = new THREE.DirectionalLight(0xfff1dc, 2.2);
-heroKey.position.set(4, 6, 4);
+const heroKey = new THREE.DirectionalLight(0xfff2de, 2.35);
+heroKey.position.set(4.5, 7, 4.5);
 heroScene.add(heroKey);
 
-const heroRim = new THREE.DirectionalLight(0xffdcb8, 0.9);
-heroRim.position.set(-4, 3, -3);
-heroScene.add(heroRim);
+const heroFill = new THREE.DirectionalLight(0xffdfbc, 1.0);
+heroFill.position.set(-4.5, 3, -3.5);
+heroScene.add(heroFill);
 
 function createVintagePorcelainTexture() {
   const canvas = document.createElement('canvas');
@@ -212,81 +214,82 @@ function createHeartLatteTexture() {
   return tex;
 }
 
+// Kavisli 3D fincan profili (LatheGeometry ile gercek 3D hacim)
 const cupGroup = new THREE.Group();
 heroScene.add(cupGroup);
 
+const saucerProfile = [
+  new THREE.Vector2(0.0, -0.84),
+  new THREE.Vector2(0.88, -0.84),
+  new THREE.Vector2(1.48, -0.74),
+  new THREE.Vector2(1.44, -0.68),
+  new THREE.Vector2(0.82, -0.77),
+  new THREE.Vector2(0.0, -0.77)
+];
 const saucer = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.55, 1.05, 0.14, 64),
-  [
-    new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.22 }),
-    new THREE.MeshStandardMaterial({ map: createVintageSaucerTexture(), roughness: 0.2, metalness: 0.05 }),
-    new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.22 })
-  ]
+  new THREE.LatheGeometry(saucerProfile, 64),
+  new THREE.MeshStandardMaterial({
+    map: createVintageSaucerTexture(),
+    roughness: 0.22,
+    metalness: 0.05
+  })
 );
-saucer.position.y = -0.82;
 cupGroup.add(saucer);
 
-const saucerGoldRim = new THREE.Mesh(
-  new THREE.TorusGeometry(1.54, 0.016, 12, 64),
-  new THREE.MeshStandardMaterial({ color: 0xd9b366, roughness: 0.28, metalness: 0.65 })
+const cupProfile = [
+  new THREE.Vector2(0.58, -0.72),
+  new THREE.Vector2(0.66, -0.64),
+  new THREE.Vector2(0.82, -0.22),
+  new THREE.Vector2(1.06, 0.34),
+  new THREE.Vector2(1.16, 0.72),
+  new THREE.Vector2(1.09, 0.75),
+  new THREE.Vector2(0.98, 0.34),
+  new THREE.Vector2(0.75, -0.22),
+  new THREE.Vector2(0.61, -0.62)
+];
+const cupBody = new THREE.Mesh(
+  new THREE.LatheGeometry(cupProfile, 64),
+  new THREE.MeshStandardMaterial({
+    map: createVintagePorcelainTexture(),
+    roughness: 0.22,
+    metalness: 0.08
+  })
 );
-saucerGoldRim.rotation.x = Math.PI / 2;
-saucerGoldRim.position.y = -0.75;
-cupGroup.add(saucerGoldRim);
-
-const outerCup = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.16, 0.66, 1.48, 64, 1, true),
-  new THREE.MeshStandardMaterial({ map: createVintagePorcelainTexture(), roughness: 0.2, metalness: 0.08 })
-);
-cupGroup.add(outerCup);
-
-const footRing = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.68, 0.64, 0.14, 48),
-  new THREE.MeshStandardMaterial({ color: 0x153e35, roughness: 0.22 })
-);
-footRing.position.y = -0.73;
-cupGroup.add(footRing);
-
-const innerCup = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.07, 0.62, 1.44, 64, 1, true),
-  new THREE.MeshStandardMaterial({ color: 0xfbf5ea, roughness: 0.22, side: THREE.BackSide })
-);
-innerCup.position.y = 0.02;
-cupGroup.add(innerCup);
-
-const rim = new THREE.Mesh(
-  new THREE.TorusGeometry(1.115, 0.048, 20, 64),
-  new THREE.MeshStandardMaterial({ color: 0xfaf3e6, roughness: 0.18 })
-);
-rim.rotation.x = Math.PI / 2;
-rim.position.y = 0.74;
-cupGroup.add(rim);
+cupGroup.add(cupBody);
 
 const rimGold = new THREE.Mesh(
-  new THREE.TorusGeometry(1.155, 0.014, 12, 64),
-  new THREE.MeshStandardMaterial({ color: 0xd9b366, roughness: 0.25, metalness: 0.7 })
+  new THREE.TorusGeometry(1.125, 0.015, 14, 64),
+  new THREE.MeshStandardMaterial({ color: 0xd9b366, roughness: 0.26, metalness: 0.65 })
 );
 rimGold.rotation.x = Math.PI / 2;
-rimGold.position.y = 0.74;
+rimGold.position.y = 0.73;
 cupGroup.add(rimGold);
 
+// Zarif kavisli kulp (TubeGeometry ile gercek 3D egri)
+const handleCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(1.05, 0.45, 0),
+  new THREE.Vector3(1.52, 0.42, 0),
+  new THREE.Vector3(1.56, -0.14, 0),
+  new THREE.Vector3(0.94, -0.34, 0)
+]);
 const handle = new THREE.Mesh(
-  new THREE.TorusGeometry(0.45, 0.072, 16, 36, Math.PI * 1.12),
-  new THREE.MeshStandardMaterial({ color: 0x19483d, roughness: 0.2 })
+  new THREE.TubeGeometry(handleCurve, 32, 0.072, 16, false),
+  new THREE.MeshStandardMaterial({ color: 0x18473c, roughness: 0.22 })
 );
-handle.position.set(1.02, 0.06, 0);
-handle.rotation.z = -Math.PI * 0.56;
 cupGroup.add(handle);
 
 const coffee = new THREE.Mesh(
-  new THREE.CircleGeometry(1.06, 64),
-  new THREE.MeshStandardMaterial({ map: createHeartLatteTexture(), roughness: 0.34 })
+  new THREE.CircleGeometry(1.03, 64),
+  new THREE.MeshStandardMaterial({
+    map: createHeartLatteTexture(),
+    roughness: 0.34
+  })
 );
 coffee.rotation.x = -Math.PI / 2;
-coffee.position.y = 0.57;
+coffee.position.y = 0.56;
 cupGroup.add(coffee);
 
-// Tiklama algilamasini rahatlatan gorunmez hedef kutu
+// Tiklama hedefi
 const hitTarget = new THREE.Mesh(
   new THREE.SphereGeometry(1.85, 16, 16),
   new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
@@ -294,24 +297,31 @@ const hitTarget = new THREE.Mesh(
 hitTarget.position.set(0.2, 0, 0);
 cupGroup.add(hitTarget);
 
+// Kahve & krema tonuyla tam uyumlu yumusak sutlu kahve damlasi
 const dropletPoints = [
-  new THREE.Vector2(0.0, -0.18),
-  new THREE.Vector2(0.11, -0.10),
-  new THREE.Vector2(0.13, 0.0),
-  new THREE.Vector2(0.08, 0.12),
-  new THREE.Vector2(0.02, 0.23),
-  new THREE.Vector2(0.0, 0.27)
+  new THREE.Vector2(0.0, -0.16),
+  new THREE.Vector2(0.095, -0.08),
+  new THREE.Vector2(0.115, 0.0),
+  new THREE.Vector2(0.07, 0.11),
+  new THREE.Vector2(0.02, 0.21),
+  new THREE.Vector2(0.0, 0.24)
 ];
 const droplet = new THREE.Mesh(
   new THREE.LatheGeometry(dropletPoints, 32),
-  new THREE.MeshStandardMaterial({ color: 0x4b2814, roughness: 0.14, metalness: 0.05 })
+  new THREE.MeshStandardMaterial({
+    color: 0xc57e42,
+    emissive: 0x3b1e0b,
+    emissiveIntensity: 0.22,
+    roughness: 0.24,
+    metalness: 0.04
+  })
 );
-droplet.position.set(0, 0.55, 0);
+droplet.position.set(0, 0.56, 0);
 droplet.visible = false;
 cupGroup.add(droplet);
 
-cupGroup.position.set(1.35, -0.05, 0);
-cupGroup.rotation.set(0.38, -0.35, 0.04);
+cupGroup.position.set(1.25, -0.05, 0);
+cupGroup.rotation.set(0.12, -0.45, 0.02);
 
 let dropletProgress = 0;
 let dropletActive = false;
@@ -337,7 +347,7 @@ function triggerCupInteraction(clientX, clientY) {
   pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(pointer, heroCamera);
 
-  const hits = raycaster.intersectObjects([hitTarget, outerCup, coffee, saucer, handle], true);
+  const hits = raycaster.intersectObjects([hitTarget, cupBody, coffee, saucer, handle], true);
   if (hits.length > 0) {
     dropletActive = true;
     dropletProgress = 0;
@@ -611,7 +621,7 @@ function animate() {
   if (dropletActive) {
     dropletProgress += 0.032;
     const arc = Math.sin(dropletProgress * Math.PI);
-    droplet.position.y = 0.55 + arc * 1.15;
+    droplet.position.y = 0.56 + arc * 1.15;
     if (dropletProgress >= 1) {
       dropletActive = false;
       droplet.visible = false;
