@@ -8,7 +8,7 @@
     'https://raw.githubusercontent.com/Heretoir/cafe-3d-assets/main/animal_crossing_new_leaf_cake.glb';
 
   /* =========================================================
-     1. HERO SAHNESİ: BOMBEMLİ KIRBY LATTE FİNCANI & DAMLA
+     1. HERO SAHNESİ: KIRBY FİNCANI, GERÇEKÇİ KALP LATTE & DAMLA
   ========================================================= */
   const canvas = document.querySelector('#scene');
   const scene = new THREE.Scene();
@@ -35,76 +35,108 @@
   fillLight.position.set(-3, 3, 3);
   scene.add(fillLight);
 
+  // Doku merkezlenmis, kesilmeyen ve sut kopugu gibi yumusak gecisli kalp latte art
   function createHeartLatteTexture() {
     const texCanvas = document.createElement('canvas');
     texCanvas.width = 1024;
     texCanvas.height = 1024;
     const ctx = texCanvas.getContext('2d');
 
-    const grad = ctx.createRadialGradient(512, 512, 90, 512, 512, 512);
-    grad.addColorStop(0, '#c78548');
-    grad.addColorStop(0.7, '#b57034');
-    grad.addColorStop(1, '#935420');
+    // Zengin espresso + sutlu kahve krema tabani
+    const grad = ctx.createRadialGradient(512, 512, 70, 512, 512, 512);
+    grad.addColorStop(0, '#c78549');
+    grad.addColorStop(0.58, '#b26d33');
+    grad.addColorStop(1, '#8c4e20');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 1024, 1024);
 
-    for (let i = 0; i < 450; i++) {
+    // Kopuk mikro-dokusu (gercekci krema kabarciklari)
+    for (let i = 0; i < 950; i++) {
       const x = Math.random() * 1024;
       const y = Math.random() * 1024;
-      const r = 4 + Math.random() * 18;
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 248, 236, 0.06)' : 'rgba(72, 42, 20, 0.05)';
+      const r = 1.5 + Math.random() * 9;
+      ctx.fillStyle =
+        i % 3 === 0
+          ? 'rgba(255, 250, 242, 0.055)'
+          : i % 3 === 1
+          ? 'rgba(232, 184, 134, 0.045)'
+          : 'rgba(66, 36, 15, 0.045)';
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    ctx.save();
-    ctx.translate(512, 512);
-    ctx.scale(1.22, 1.22);
-
-    const foamMain = '#fbf5ea';
-    const foamSoft = 'rgba(251, 245, 234, 0.88)';
-    const cremaMid = '#bd773b';
-    const cremaLine = '#9e5d27';
-
-    function drawFoamHeart(cx, cy, w, h, color) {
-      ctx.fillStyle = color;
+    function traceHeartPath(cx, cy, w, h) {
       ctx.beginPath();
-      ctx.moveTo(cx, cy + h * 0.48);
-      ctx.bezierCurveTo(cx - w * 0.65, cy + h * 0.08, cx - w * 0.58, cy - h * 0.45, cx, cy - h * 0.16);
-      ctx.bezierCurveTo(cx + w * 0.58, cy - h * 0.45, cx + w * 0.65, cy + h * 0.08, cx, cy + h * 0.48);
+      ctx.moveTo(cx, cy + h * 0.44);
+      ctx.bezierCurveTo(
+        cx - w * 0.56,
+        cy + h * 0.06,
+        cx - w * 0.50,
+        cy - h * 0.42,
+        cx,
+        cy - h * 0.15
+      );
+      ctx.bezierCurveTo(
+        cx + w * 0.50,
+        cy - h * 0.42,
+        cx + w * 0.56,
+        cy + h * 0.06,
+        cx,
+        cy + h * 0.44
+      );
       ctx.closePath();
-      ctx.fill();
     }
 
-    drawFoamHeart(0, 25, 455, 415, foamMain);
-    drawFoamHeart(0, 8, 355, 325, cremaMid);
-    drawFoamHeart(0, -10, 265, 242, foamMain);
-    drawFoamHeart(0, -24, 175, 160, cremaMid);
-    drawFoamHeart(0, -36, 102, 95, '#fffcf7');
+    ctx.save();
+    // Fincan yuzeyi CircleGeometry icinde yatay dondugu icin kalbi dogru yonlendir
+    ctx.translate(512, 512);
 
-    ctx.strokeStyle = cremaLine;
-    ctx.lineWidth = 8.5;
+    // Dis sut halkasi (kesilmeyecek boyutta, fincan icinde ferah)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(253, 248, 239, 0.68)';
+    ctx.lineWidth = 10;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(0, -135);
-    ctx.lineTo(0, 210);
+    ctx.arc(0, 0, 365, -0.78 * Math.PI, -0.22 * Math.PI);
     ctx.stroke();
+    ctx.restore();
 
-    const dotCoords = [
-      [-235, -130], [235, -130],
-      [-265, -35], [265, -35],
-      [-230, 85], [230, 85]
+    // Katmanli gercekci rosetta / kalp dokumu
+    const layers = [
+      { yOff: 32, w: 390, h: 350, color: 'rgba(252, 247, 238, 0.92)' },
+      { yOff: 16, w: 300, h: 270, color: 'rgba(186, 118, 61, 0.88)' },
+      { yOff: 2, w: 215, h: 192, color: 'rgba(253, 249, 242, 0.95)' },
+      { yOff: -12, w: 132, h: 118, color: 'rgba(178, 110, 54, 0.9)' },
+      { yOff: -24, w: 68, h: 62, color: 'rgba(255, 252, 247, 0.98)' }
     ];
-    dotCoords.forEach(([dx, dy]) => {
-      ctx.fillStyle = foamSoft;
-      ctx.beginPath();
-      ctx.arc(dx, dy, 10, 0, Math.PI * 2);
+
+    layers.forEach((l) => {
+      traceHeartPath(0, l.yOff, l.w, l.h);
+      ctx.fillStyle = l.color;
       ctx.fill();
     });
 
+    // Ortadan asagi inen ince espresso cekme cizgisi
+    const pullGrad = ctx.createLinearGradient(0, -90, 0, 175);
+    pullGrad.addColorStop(0, 'rgba(130, 74, 34, 0.25)');
+    pullGrad.addColorStop(0.5, 'rgba(130, 74, 34, 0.72)');
+    pullGrad.addColorStop(1, 'rgba(130, 74, 34, 0.15)');
+    ctx.strokeStyle = pullGrad;
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, -85);
+    ctx.lineTo(0, 170);
+    ctx.stroke();
+
     ctx.restore();
-    return new THREE.CanvasTexture(texCanvas);
+
+    const tex = new THREE.CanvasTexture(texCanvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.center.set(0.5, 0.5);
+    tex.anisotropy = 8;
+    return tex;
   }
 
   const latteTexture = createHeartLatteTexture();
@@ -163,6 +195,7 @@
     latteMat
   );
   latteSurface.rotation.x = -Math.PI / 2;
+  latteSurface.rotation.z = Math.PI / 2;
   latteSurface.position.y = 0.56;
   cupGroup.add(latteSurface);
 
@@ -183,9 +216,9 @@
   let dropProgress = 0;
   let dropOrigin = new THREE.Vector3(0, 0.58, 0);
 
+  // Gizli 6 tik kesfi (ekranda yazi gostermez)
   let cupClickCount = 0;
   let espressoActive = false;
-  const cupHint = document.getElementById('cupHint');
 
   function setEspressoMode(enabled) {
     espressoActive = enabled;
@@ -215,13 +248,9 @@
       cupClickCount += 1;
       if (cupClickCount >= 6 && !espressoActive) {
         setEspressoMode(true);
-        if (cupHint) cupHint.textContent = 'Espresso Mode ON! (Click cup again to reset)';
       } else if (espressoActive) {
         cupClickCount = 0;
         setEspressoMode(false);
-        if (cupHint) cupHint.textContent = 'Tip: Click the cup (6x for Espresso Mode)';
-      } else if (cupHint) {
-        cupHint.textContent = `Espresso Brew: ${cupClickCount} / 6 clicks`;
       }
     }
   });
@@ -500,6 +529,7 @@
         new THREE.MeshStandardMaterial({ map: latteTexture, roughness: 0.25 })
       );
       foam.rotation.x = -Math.PI / 2;
+      foam.rotation.z = Math.PI / 2;
       foam.position.y = 0.57;
       registerPart(foam, {
         part: 'ESPRESSO & MICROFOAM',
@@ -976,7 +1006,6 @@
     const targetX = 1.15 - scrollProgress * 0.65;
     cupGroup.position.x += (targetX - cupGroup.position.x) * 0.06;
 
-    // Aşağı kaydırıldıkça bardak hafif saydamlaşıp arkada daha sakin dursun
     const cupOpacity = 1 - scrollProgress * 0.72;
     ceramicMat.opacity = cupOpacity;
     latteMat.opacity = cupOpacity;
