@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Cafe Menu</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Hero 3D Sahnesi -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">ARTISAN CAFE &amp; PATISSERIE</p>
+      <h1>Sıcak kahveler ve tatlılar 3D vitrinde.</h1>
+      <p class="subtitle">
+        Fincana tıklayarak damla efektini deneyebilir, aşağı kaydırarak menüdeki tatlı ve içecekleri inceleyebilirsin.
+      </p>
+    </div>
+    <canvas id="scene"></canvas>
+  </section>
+
+  <!-- 3D Menü Vitrini -->
+  <main class="menu-section">
+    <div class="menu-header">
+      <span class="badge">INTERACTIVE SHOWCASE</span>
+      <h2 id="activeTitle">Strawberry Shortcake</h2>
+    </div>
+
+    <div class="menu-layout">
+      <div class="menu-list" role="tablist" aria-label="Menü Seçenekleri">
+        <button class="menu-item active" type="button" data-item="cake">
+          <h3>Strawberry Shortcake</h3>
+          <span>Animal Crossing .glb</span>
+        </button>
+        <button class="menu-item" type="button" data-item="latte">
+          <h3>Waddle Cream Latte</h3>
+          <span>Espresso &amp; Foam</span>
+        </button>
+        <button class="menu-item" type="button" data-item="tart">
+          <h3>Uji Matcha Mont Blanc Tart</h3>
+          <span>Matcha &amp; Crust</span>
+        </button>
+        <button class="menu-item" type="button" data-item="pancake">
+          <h3>Honey Soufflé Pancake</h3>
+          <span>Stack &amp; Honey</span>
+        </button>
+        <button class="menu-item" type="button" data-item="pourover">
+          <h3>Yirgacheffe Hand Drip</h3>
+          <span>Filter Brew</span>
+        </button>
+        <button class="menu-item" type="button" data-item="parfait">
+          <h3>Hokkaido Milk Parfait</h3>
+          <span>Glass &amp; Pudding</span>
+        </button>
+      </div>
+
+      <div class="showcase-stage">
+        <canvas id="menuCanvas"></canvas>
+
+        <aside id="partTooltip" class="part-tooltip hidden" aria-live="polite">
+          <img id="tooltipImg" src="" alt="" />
+          <div class="tooltip-body">
+            <span id="tooltipPart" class="tooltip-part"></span>
+            <h4 id="tooltipHeading"></h4>
+            <p id="tooltipDesc"></p>
+            <small id="tooltipRatio" class="tooltip-ratio"></small>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
