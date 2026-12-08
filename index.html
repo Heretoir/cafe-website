@@ -3,41 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Whisper &amp; Crumb — 3D Cafe Menu</title>
+  <title>Whisper &amp; Crumb — Neighborhood Coffee &amp; Patisserie</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <header class="topbar" id="top">
     <a href="#top" class="brand">WHISPER &amp; CRUMB</a>
     <nav class="topnav" aria-label="Primary Navigation">
-      <a href="#top">Showcase</a>
+      <a href="#top">Home</a>
       <a href="#menu">Menu</a>
       <a href="#atmosphere">Atmosphere</a>
     </nav>
   </header>
 
-  <!-- Hero 3D Scene -->
+  <!-- Hero Scene -->
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">ARTISAN CAFE &amp; PATISSERIE</p>
-      <h1>Warm coffees and sweets in a 3D showcase.</h1>
+      <p class="eyebrow">NEIGHBORHOOD COFFEE &amp; PATISSERIE</p>
+      <h1>Slow mornings, warm pours, and daily bakes.</h1>
       <p class="subtitle">
-        Click the cup to try the droplet effect, and scroll down to explore our 3D sweets and drinks menu.
+        A quiet corner for freshly pulled espresso, delicate cakes, and unhurried conversations. Tap the cup to play with a little coffee drop, then browse our menu and atmosphere below.
       </p>
       <div class="hero-actions">
-        <a href="#menu" class="btn-primary">Explore 3D Menu</a>
-        <span class="hint-pill" id="cupHint">Tip: Click the cup (6x for Espresso Mode)</span>
+        <a href="#menu" class="btn-primary">See Our Menu</a>
       </div>
     </div>
     <canvas id="scene"></canvas>
   </section>
 
-  <!-- 3D Menu Showcase -->
+  <!-- Menu Showcase -->
   <main class="menu-section" id="menu">
     <div class="menu-header">
-      <span class="badge">INTERACTIVE SHOWCASE</span>
+      <span class="badge">TODAY'S MENU</span>
       <h2 id="activeTitle">Strawberry Shortcake</h2>
-      <p class="section-lead">Select a dessert or drink to inspect the 3D showcase and ingredient card.</p>
+      <p class="section-lead">Select a dessert or drink to inspect the showcase and ingredient card.</p>
     </div>
 
     <div class="menu-layout">
@@ -113,7 +112,6 @@
 
     <div class="filmstrip-wrapper">
       <div class="filmstrip-track" id="galleryGrid">
-        <!-- 1. Yesil-altin fincan -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012419.png" data-caption="FRAME 01 · Emerald &amp; Gold Porcelain Cup">
           <img src="./Screenshot%202026-12-09%20012419.png" alt="Emerald and gold floral porcelain latte cup" loading="lazy" />
           <div class="film-meta">
@@ -122,7 +120,6 @@
           </div>
         </button>
 
-        <!-- 2. Desenli fincan & latte -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012454.png" data-caption="FRAME 02 · Tulip Pour on Heritage Porcelain">
           <img src="./Screenshot%202026-12-09%20012454.png" alt="Traditional patterned porcelain cup with tulip latte art" loading="lazy" />
           <div class="film-meta">
@@ -131,7 +128,6 @@
           </div>
         </button>
 
-        <!-- 3. Porselen fincan lamba -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012525.png" data-caption="FRAME 03 · Hand-Painted Teacup Pendant">
           <img src="./Screenshot%202026-12-09%20012525.png" alt="Vintage porcelain teacup pendant lamp" loading="lazy" />
           <div class="film-meta">
@@ -140,7 +136,6 @@
           </div>
         </button>
 
-        <!-- 4. Porselen raf arsivi -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012643.png" data-caption="FRAME 04 · Vintage Cup Collection Shelf">
           <img src="./Screenshot%202026-12-09%20012643.png" alt="Wall of vintage floral porcelain cups" loading="lazy" />
           <div class="film-meta">
@@ -149,7 +144,6 @@
           </div>
         </button>
 
-        <!-- 5. Lever espresso makinesi -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012539.png" data-caption="FRAME 05 · Chrome Lever Espresso Station">
           <img src="./Screenshot%202026-12-09%20012539.png" alt="Chrome lever espresso machine and cup shelves" loading="lazy" />
           <div class="film-meta">
@@ -158,7 +152,6 @@
           </div>
         </button>
 
-        <!-- 6. Ogutuculer & bambu cubuklar -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012549.png" data-caption="FRAME 06 · House Roast Hoppers &amp; Counter Detail">
           <img src="./Screenshot%202026-12-09%20012549.png" alt="Coffee bean grinders and bamboo fortune sticks" loading="lazy" />
           <div class="film-meta">
@@ -167,7 +160,6 @@
           </div>
         </button>
 
-        <!-- 7. Hong Kong rehber kitabi -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012514.png" data-caption="FRAME 07 · Monocle Hong Kong Guide at the Bar">
           <img src="./Screenshot%202026-12-09%20012514.png" alt="Hong Kong travel guide book at the coffee bar" loading="lazy" />
           <div class="film-meta">
@@ -176,7 +168,6 @@
           </div>
         </button>
 
-        <!-- 8. Ahsap ic mekan ve bitki -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012618.png" data-caption="FRAME 08 · Wooden Shelves &amp; Quiet Interior">
           <img src="./Screenshot%202026-12-09%20012618.png" alt="Warm wooden shelves and indoor greenery" loading="lazy" />
           <div class="film-meta">
@@ -185,7 +176,6 @@
           </div>
         </button>
 
-        <!-- 9. Gunisiginda sokak basamaklari -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012634.png" data-caption="FRAME 09 · Sunlit Corner Steps Outside">
           <img src="./Screenshot%202026-12-09%20012634.png" alt="Sunlit street steps outside the cafe" loading="lazy" />
           <div class="film-meta">
@@ -194,7 +184,6 @@
           </div>
         </button>
 
-        <!-- 10. Aksam vitrini -->
         <button class="film-frame" type="button" data-full="./Screenshot%202026-12-09%20012709.png" data-caption="FRAME 10 · Warm Storefront Glow at Dusk">
           <img src="./Screenshot%202026-12-09%20012709.png" alt="Evening view through the glass cafe storefront" loading="lazy" />
           <div class="film-meta">
