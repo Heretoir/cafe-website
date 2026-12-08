@@ -26,7 +26,7 @@
       </p>
       <div class="hero-actions">
         <a href="#menu" class="btn-primary">Explore 3D Menu</a>
-        <span class="hint-pill">Tip: Click the cup</span>
+        <span class="hint-pill" id="cupHint">Tip: Click the cup (6x for Espresso Mode)</span>
       </div>
     </div>
     <canvas id="scene"></canvas>
@@ -113,24 +113,75 @@
     </div>
   </main>
 
-  <!-- Cafe Atmosphere Notes -->
-  <section class="cafe-notes" id="atmosphere" aria-label="Cafe Atmosphere">
-    <div class="note-card">
-      <span class="note-tag">01 · ROAST &amp; BREW</span>
-      <h3>Silky milk balance</h3>
-      <p>Small-batch beans with caramel and soft floral notes crafted to pair with creamy textures.</p>
+  <!-- Cafe Atmosphere Exhibition -->
+  <section class="atmosphere-section" id="atmosphere" aria-label="Cafe Atmosphere">
+    <div class="atmosphere-header">
+      <span class="badge">ATMOSPHERE EXHIBITION</span>
+      <h2>Vintage porcelain, warm light &amp; slow pours.</h2>
+      <p class="section-lead">Click any frame to inspect the cafe gallery up close.</p>
     </div>
-    <div class="note-card">
-      <span class="note-tag">02 · PATISSERIE</span>
-      <h3>Daily counter selection</h3>
-      <p>From strawberry sponge layers to stone-ground matcha cream, made for calm afternoon breaks.</p>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012419.png" data-caption="01 · Emerald &amp; Gold Floral Cup">
+        <img src="./Screenshot%202026-12-09%20012419.png" alt="Emerald and gold floral porcelain latte cup" loading="lazy" />
+        <span class="gallery-caption">01 · Emerald &amp; Gold Cup</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012454.png" data-caption="02 · Classic Heritage Porcelain">
+        <img src="./Screenshot%202026-12-09%20012454.png" alt="Traditional patterned porcelain cup with tulip latte art" loading="lazy" />
+        <span class="gallery-caption">02 · Heritage Porcelain</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012514.png" data-caption="03 · Travel Guide &amp; Espresso Bar">
+        <img src="./Screenshot%202026-12-09%20012514.png" alt="Hong Kong travel guide book at the coffee bar" loading="lazy" />
+        <span class="gallery-caption">03 · Counter Reading</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012525.png" data-caption="04 · Hand-Painted Teacup Pendant">
+        <img src="./Screenshot%202026-12-09%20012525.png" alt="Vintage porcelain teacup pendant lamp" loading="lazy" />
+        <span class="gallery-caption">04 · Porcelain Lamp</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012539.png" data-caption="05 · Lever Espresso Station">
+        <img src="./Screenshot%202026-12-09%20012539.png" alt="Chrome lever espresso machine and cup shelves" loading="lazy" />
+        <span class="gallery-caption">05 · Lever Espresso Bar</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012549.png" data-caption="06 · House Roast Hoppers">
+        <img src="./Screenshot%202026-12-09%20012549.png" alt="Coffee bean grinders and bamboo fortune sticks" loading="lazy" />
+        <span class="gallery-caption">06 · House Roast Beans</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012618.png" data-caption="07 · Quiet Wooden Alley Interior">
+        <img src="./Screenshot%202026-12-09%20012618.png" alt="Warm wooden shelves and indoor greenery" loading="lazy" />
+        <span class="gallery-caption">07 · Warm Wooden Hall</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012634.png" data-caption="08 · Sunlit Corner Steps">
+        <img src="./Screenshot%202026-12-09%20012634.png" alt="Sunlit street steps outside the cafe" loading="lazy" />
+        <span class="gallery-caption">08 · Afternoon Street</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012643.png" data-caption="09 · Vintage Cup Archive">
+        <img src="./Screenshot%202026-12-09%20012643.png" alt="Wall of vintage floral porcelain cups" loading="lazy" />
+        <span class="gallery-caption">09 · Porcelain Wall</span>
+      </button>
+
+      <button class="gallery-card" type="button" data-full="./Screenshot%202026-12-09%20012709.png" data-caption="10 · Evening Storefront Glow">
+        <img src="./Screenshot%202026-12-09%20012709.png" alt="Evening view through the glass cafe storefront" loading="lazy" />
+        <span class="gallery-caption">10 · Evening Window</span>
+      </button>
     </div>
-    <div class="note-card">
-      <span class="note-tag">03 · 3D INTERACTION</span>
-      <h3>Touch &amp; explore</h3>
-      <p>Interact with the hero cup, switch between menu items, and inspect details up close.</p>
-    </div>
+
+    <p class="gallery-credit">Visual atmosphere inspired by Halfway Coffee's vintage porcelain &amp; warm neighborhood aesthetic.</p>
   </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close Preview">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
 
   <script type="module" src="./main.js"></script>
 </body>
