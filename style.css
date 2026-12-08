@@ -11,8 +11,8 @@ html {
 :root {
   --bg: #fdf8f2;
   --surface: #fffdf9;
-  --surface-alt: rgba(255, 253, 249, 0.92);
-  --topbar-bg: rgba(253, 248, 242, 0.78);
+  --surface-alt: rgba(255, 253, 249, 0.96);
+  --topbar-bg: rgba(253, 248, 242, 0.86);
   --ink: #352318;
   --muted: #6e5242;
   --accent: #b86b35;
@@ -37,8 +37,8 @@ body {
 body.espresso-mode {
   --bg: #24140c;
   --surface: #311d13;
-  --surface-alt: rgba(49, 29, 19, 0.94);
-  --topbar-bg: rgba(28, 16, 10, 0.88);
+  --surface-alt: rgba(49, 29, 19, 0.96);
+  --topbar-bg: rgba(28, 16, 10, 0.9);
   --ink: #faefe3;
   --muted: #dcc4ab;
   --accent: #e59d5c;
@@ -55,14 +55,14 @@ body.espresso-mode {
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   padding: 1.1rem 6vw;
   background: var(--topbar-bg);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   transition: background-color 0.45s ease, border-color 0.45s ease;
 }
@@ -100,12 +100,11 @@ body.espresso-mode {
   display: flex;
   align-items: center;
   padding: 3.5rem 6vw;
-  overflow: hidden;
 }
 
 .hero-copy {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   max-width: 540px;
   padding: 1.5rem 0;
 }
@@ -170,25 +169,37 @@ body.espresso-mode {
   transition: background-color 0.45s ease, color 0.45s ease;
 }
 
+/* Bardak canvas'i arkada kalsin ve asagi kaydirildikca hafif saydamlassin */
 #scene {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   pointer-events: auto;
   z-index: 1;
+  opacity: var(--cup-opacity, 1);
+  transition: opacity 0.22s ease-out;
 }
 
-/* Menu Vitrini */
-.menu-section {
+/* Menu Vitrini ve Film Seridi on planda daha net */
+.menu-section,
+.atmosphere-section {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   max-width: 1220px;
   margin: 0 auto;
+}
+
+.menu-section {
   padding: 4.5rem 6vw 3.5rem;
 }
 
-.menu-header {
+.atmosphere-section {
+  padding: 2.5rem 6vw 5.5rem;
+}
+
+.menu-header,
+.atmosphere-header {
   margin-bottom: 2.2rem;
 }
 
@@ -237,7 +248,7 @@ body.espresso-mode {
   border-radius: 18px;
   padding: 1.05rem 1.25rem;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(53, 35, 24, 0.04);
+  box-shadow: 0 6px 18px rgba(53, 35, 24, 0.05);
   transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.35s ease;
 }
 
@@ -299,7 +310,7 @@ body.espresso-mode .menu-item.active {
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
   transition: background-color 0.45s ease, border-color 0.45s ease;
 }
 
@@ -311,18 +322,6 @@ body.espresso-mode .menu-item.active {
 }
 
 /* Atmosphere Film Seridi Sergisi */
-.atmosphere-section {
-  position: relative;
-  z-index: 2;
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 2.5rem 6vw 5.5rem;
-}
-
-.atmosphere-header {
-  margin-bottom: 1.8rem;
-}
-
 .filmstrip-wrapper {
   position: relative;
   background: #1b120d;
