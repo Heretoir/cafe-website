@@ -8,7 +8,7 @@
     'https://raw.githubusercontent.com/Heretoir/cafe-3d-assets/main/animal_crossing_new_leaf_cake.glb';
 
   /* =========================================================
-     1. HERO SAHNESİ: KIRBY FİNCANI, GERÇEKÇİ KALP LATTE & DAMLA
+     1. HERO SAHNESİ: KIRBY FİNCANI, FULL ROSETTA LATTE & DAMLA
   ========================================================= */
   const canvas = document.querySelector('#scene');
   const scene = new THREE.Scene();
@@ -35,99 +35,116 @@
   fillLight.position.set(-3, 3, 3);
   scene.add(fillLight);
 
-  // Doku merkezlenmis, kesilmeyen ve sut kopugu gibi yumusak gecisli kalp latte art
-  function createHeartLatteTexture() {
+  // Ust tabakayi neredeyse kenarlara kadar saran gercekci rosetta latte art
+  function createFullRosettaLatteTexture() {
     const texCanvas = document.createElement('canvas');
     texCanvas.width = 1024;
     texCanvas.height = 1024;
     const ctx = texCanvas.getContext('2d');
 
-    // Zengin espresso + sutlu kahve krema tabani
-    const grad = ctx.createRadialGradient(512, 512, 70, 512, 512, 512);
-    grad.addColorStop(0, '#c78549');
-    grad.addColorStop(0.58, '#b26d33');
-    grad.addColorStop(1, '#8c4e20');
-    ctx.fillStyle = grad;
+    // Kenarlarda koyu crema, ortada sicak sutlu kahve tonlari
+    const cremaGrad = ctx.createRadialGradient(512, 512, 80, 512, 512, 512);
+    cremaGrad.addColorStop(0, '#c88749');
+    cremaGrad.addColorStop(0.65, '#b16b31');
+    cremaGrad.addColorStop(0.92, '#8b4d20');
+    cremaGrad.addColorStop(1, '#6f3b15');
+    ctx.fillStyle = cremaGrad;
     ctx.fillRect(0, 0, 1024, 1024);
 
-    // Kopuk mikro-dokusu (gercekci krema kabarciklari)
-    for (let i = 0; i < 950; i++) {
+    // Gercekci mikro kopuk & espresso noktalamalari
+    for (let i = 0; i < 1400; i++) {
       const x = Math.random() * 1024;
       const y = Math.random() * 1024;
-      const r = 1.5 + Math.random() * 9;
+      const r = 1.2 + Math.random() * 6.5;
       ctx.fillStyle =
         i % 3 === 0
-          ? 'rgba(255, 250, 242, 0.055)'
+          ? 'rgba(255, 250, 242, 0.05)'
           : i % 3 === 1
-          ? 'rgba(232, 184, 134, 0.045)'
-          : 'rgba(66, 36, 15, 0.045)';
+          ? 'rgba(235, 188, 138, 0.045)'
+          : 'rgba(62, 32, 12, 0.055)';
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    function traceHeartPath(cx, cy, w, h) {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy + h * 0.44);
-      ctx.bezierCurveTo(
-        cx - w * 0.56,
-        cy + h * 0.06,
-        cx - w * 0.50,
-        cy - h * 0.42,
-        cx,
-        cy - h * 0.15
-      );
-      ctx.bezierCurveTo(
-        cx + w * 0.50,
-        cy - h * 0.42,
-        cx + w * 0.56,
-        cy + h * 0.06,
-        cx,
-        cy + h * 0.44
-      );
-      ctx.closePath();
-    }
-
     ctx.save();
-    // Fincan yuzeyi CircleGeometry icinde yatay dondugu icin kalbi dogru yonlendir
     ctx.translate(512, 512);
 
-    // Dis sut halkasi (kesilmeyecek boyutta, fincan icinde ferah)
-    ctx.save();
-    ctx.strokeStyle = 'rgba(253, 248, 239, 0.68)';
-    ctx.lineWidth = 10;
+    // Dis kenarda fincan duvarina kadar yayilan sutlu halkalar
+    for (let ring = 0; ring < 3; ring++) {
+      ctx.strokeStyle = `rgba(252, 246, 236, ${0.42 - ring * 0.1})`;
+      ctx.lineWidth = 14 - ring * 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(0, 0, 442 - ring * 18, -0.82 * Math.PI, -0.18 * Math.PI);
+      ctx.stroke();
+    }
+
+    // Fincan yuzeyini dolduran sik ve akiskan rosetta yapraklari
+    const leafCount = 9;
+    const startY = 335;
+    const endY = -235;
+
+    for (let i = 0; i < leafCount; i++) {
+      const t = i / (leafCount - 1);
+      const yBase = startY + (endY - startY) * t;
+      // Ortada en genis, uca dogru zarifce daralan genislik
+      const spreadX = Math.sin(Math.pow(t, 0.72) * Math.PI * 0.86 + 0.25) * 355 + 55;
+      const liftY = 92 * (1 - t * 0.45);
+
+      [-1, 1].forEach((side) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, yBase);
+        ctx.bezierCurveTo(
+          side * spreadX * 0.52,
+          yBase - liftY * 0.35,
+          side * spreadX * 0.98,
+          yBase - liftY * 0.95,
+          side * spreadX * 0.72,
+          yBase - liftY * 1.35
+        );
+        ctx.bezierCurveTo(
+          side * spreadX * 0.42,
+          yBase - liftY * 1.18,
+          side * spreadX * 0.16,
+          yBase - liftY * 0.62,
+          0,
+          yBase - 24
+        );
+        ctx.closePath();
+
+        // Yaprak ici sut kopugu + espresso damar golgesi
+        ctx.fillStyle = 'rgba(253, 248, 240, 0.92)';
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(156, 94, 45, 0.42)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    // En ustte fotoğraftaki gibi kucuk kalp / taç ucu dokumu
+    ctx.fillStyle = 'rgba(254, 250, 243, 0.96)';
+    ctx.beginPath();
+    ctx.moveTo(0, -210);
+    ctx.bezierCurveTo(-65, -265, -95, -345, 0, -312);
+    ctx.bezierCurveTo(95, -345, 65, -265, 0, -210);
+    ctx.closePath();
+    ctx.fill();
+
+    // Merkezden akip gesen ince espresso cekme cizgisi
+    const stemGrad = ctx.createLinearGradient(0, 355, 0, -305);
+    stemGrad.addColorStop(0, 'rgba(122, 68, 28, 0.35)');
+    stemGrad.addColorStop(0.55, 'rgba(118, 64, 26, 0.72)');
+    stemGrad.addColorStop(1, 'rgba(150, 88, 42, 0.25)');
+    ctx.strokeStyle = stemGrad;
+    ctx.lineWidth = 8;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.arc(0, 0, 365, -0.78 * Math.PI, -0.22 * Math.PI);
-    ctx.stroke();
-    ctx.restore();
-
-    // Katmanli gercekci rosetta / kalp dokumu
-    const layers = [
-      { yOff: 32, w: 390, h: 350, color: 'rgba(252, 247, 238, 0.92)' },
-      { yOff: 16, w: 300, h: 270, color: 'rgba(186, 118, 61, 0.88)' },
-      { yOff: 2, w: 215, h: 192, color: 'rgba(253, 249, 242, 0.95)' },
-      { yOff: -12, w: 132, h: 118, color: 'rgba(178, 110, 54, 0.9)' },
-      { yOff: -24, w: 68, h: 62, color: 'rgba(255, 252, 247, 0.98)' }
-    ];
-
-    layers.forEach((l) => {
-      traceHeartPath(0, l.yOff, l.w, l.h);
-      ctx.fillStyle = l.color;
-      ctx.fill();
-    });
-
-    // Ortadan asagi inen ince espresso cekme cizgisi
-    const pullGrad = ctx.createLinearGradient(0, -90, 0, 175);
-    pullGrad.addColorStop(0, 'rgba(130, 74, 34, 0.25)');
-    pullGrad.addColorStop(0.5, 'rgba(130, 74, 34, 0.72)');
-    pullGrad.addColorStop(1, 'rgba(130, 74, 34, 0.15)');
-    ctx.strokeStyle = pullGrad;
-    ctx.lineWidth = 7;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(0, -85);
-    ctx.lineTo(0, 170);
+    ctx.moveTo(0, 350);
+    ctx.lineTo(0, -295);
     ctx.stroke();
 
     ctx.restore();
@@ -136,10 +153,11 @@
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.center.set(0.5, 0.5);
     tex.anisotropy = 8;
+    tex.needsUpdate = true;
     return tex;
   }
 
-  const latteTexture = createHeartLatteTexture();
+  const latteTexture = createFullRosettaLatteTexture();
 
   const cupGroup = new THREE.Group();
   cupGroup.position.set(1.15, -0.05, 0);
@@ -216,7 +234,6 @@
   let dropProgress = 0;
   let dropOrigin = new THREE.Vector3(0, 0.58, 0);
 
-  // Gizli 6 tik kesfi (ekranda yazi gostermez)
   let cupClickCount = 0;
   let espressoActive = false;
 
